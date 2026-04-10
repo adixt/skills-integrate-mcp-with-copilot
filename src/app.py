@@ -10,7 +10,11 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 import os
 from pathlib import Path
-import json
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+env_path = Path(__file__).parent.parent / ".env"
+load_dotenv(env_path)
 
 app = FastAPI(title="Mergington High School API",
               description="API for viewing and signing up for extracurricular activities")
@@ -20,14 +24,21 @@ current_dir = Path(__file__).parent
 app.mount("/static", StaticFiles(directory=os.path.join(Path(__file__).parent,
           "static")), name="static")
 
-# Load teachers from JSON file
-teachers_file = os.path.join(current_dir, "teachers.json")
-try:
-    with open(teachers_file, "r") as f:
-        teachers_data = json.load(f)
-        teachers = {t["username"]: t["password"] for t in teachers_data.get("teachers", [])}
-except FileNotFoundError:
-    teachers = {"teacher1": "teacher123"}  # Fallback
+# Load teacher credentials from environment variable
+# Format: TEACHER_CREDENTIALS=username1:password1,username2:password2
+def load_teachers():
+    """Load teacher credentials from environment variable.
+    Format: username1:password1,username2:password2
+    """
+    credentials_env = os.getenv("TEACHER_CREDENTIALS", "teacher1:teacher123,teacher2:teacher456")
+    teachers = {}
+    for credential in credentials_env.split(","):
+        if ":" in credential:
+            username, password = credential.split(":", 1)
+            teachers[username.strip()] = password.strip()
+    return teachers
+
+teachers = load_teachers()
 
 # In-memory activity database
 activities = {
