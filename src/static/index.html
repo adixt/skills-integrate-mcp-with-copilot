@@ -8,31 +8,60 @@
   </head>
   <body>
     <header>
-      <h1>Mergington High School</h1>
-      <h2>Extracurricular Activities</h2>
+      <div class="header-content">
+        <div>
+          <h1>Mergington High School</h1>
+          <h2>Extracurricular Activities</h2>
+        </div>
+        <div class="header-auth">
+          <span id="auth-status" class="auth-status">Guest</span>
+          <button id="auth-btn" class="auth-btn">Login</button>
+        </div>
+      </div>
     </header>
 
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-btn" id="close-login">&times;</span>
+        <h3>Teacher Login</h3>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required placeholder="Enter teacher username" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="login-submit">Login</button>
+        </form>
+        <div id="login-message" class="hidden"></div>
+      </div>
+    </div>
+
     <main>
-      <section id="activities-container">
+      <section id="activities-section">
         <h3>Available Activities</h3>
-        <div id="activities-list">
-          <!-- Activities will be loaded here -->
-          <p>Loading activities...</p>
-        </div>
+        <div id="activities-list"></div>
       </section>
 
-      <section id="signup-container">
+      <section id="signup-section">
         <h3>Sign Up for an Activity</h3>
         <form id="signup-form">
           <div class="form-group">
-            <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              required
+              placeholder="Enter your email"
+            />
           </div>
           <div class="form-group">
-            <label for="activity">Select Activity:</label>
+            <label for="activity">Activity:</label>
             <select id="activity" required>
-              <option value="">-- Select an activity --</option>
-              <!-- Activity options will be loaded here -->
+              <option value="">-- Select an Activity --</option>
             </select>
           </div>
           <button type="submit">Sign Up</button>
@@ -42,7 +71,7 @@
     </main>
 
     <footer>
-      <p>&copy; 2026 Mergington High School</p>
+      <p>&copy; 2024 Mergington High School. All rights reserved.</p>
     </footer>
 
     <script src="app.js"></script>
